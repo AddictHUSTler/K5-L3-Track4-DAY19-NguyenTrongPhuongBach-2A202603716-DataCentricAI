@@ -6,7 +6,7 @@ Dùng cùng tệp [lab_day19_student.ipynb](lab_day19_student.ipynb) trên Kaggl
 
 1. Tải `lab_day19_student.ipynb` từ repo học viên. Nếu đã sửa bài trên Colab, tải bản đang làm để giữ các ô TODO và câu trả lời. Sang Kaggle, chạy lại từ Phần 0 để dựng dữ liệu và tạo trọng số trong phiên mới.
 2. Trên [Kaggle Code](https://www.kaggle.com/code), chọn **New Notebook**, rồi **File → Import Notebook** để tải tệp `.ipynb` lên.
-3. Trong **Settings** của notebook, chọn **Accelerator → GPU T4 x2** nếu có và bật **Internet**. Internet cần cho ô `%pip`, hai ZIP VisDrone từ GitHub và trọng số `yolo26n.pt`. Nếu Kaggle yêu cầu xác minh tài khoản để bật tùy chọn, làm theo thông báo trên màn hình.
+3. Trong **Settings** của notebook, chọn GPU trong **Accelerator** và bật **Internet**. Ưu tiên **GPU T4 x2** nếu có. Internet cần cho ô `%pip`, hai ZIP VisDrone từ GitHub và trọng số `yolo26n.pt`. Nếu Kaggle yêu cầu xác minh tài khoản để bật tùy chọn, làm theo thông báo trên màn hình.
 4. Chạy hai ô đầu của Phần 0. Trước khi tải dữ liệu, kiểm tra thông báo `device = cuda | epochs = 15`. Nếu thấy `device = cpu`, bật GPU rồi chạy lại từ đầu. Notebook dùng một GPU (`DEVICE = 0`), kể cả khi Kaggle cấp hai T4.
 5. Chạy trong `/kaggle/working` để notebook ghi được dữ liệu, trọng số và bài nộp. Nếu cần kiểm tra thư mục, chạy `from pathlib import Path; print(Path.cwd())` trong một ô code. Nếu thư mục hiện tại khác `/kaggle/working`, chạy `%cd /kaggle/working` trước ô 0.3 và giữ ô này trong notebook khi chạy lại.
 6. Chạy tiếp phần dựng dữ liệu và train M0. Sau đó làm từng phần và ô `gate(...)` như trên Colab. Khi đo A/B, giữ `15 epoch`, `imgsz=640` và cùng cấu hình cho cả hai lượt train.
@@ -22,7 +22,7 @@ Xem [hướng dẫn Kaggle Notebooks](https://www.kaggle.com/docs/notebooks) và
 <details>
 <summary>Xuất lại notebook có kết quả hiển thị nếu Download code chỉ lưu code</summary>
 
-Dùng tệp `.ipynb` đã điền TODO và câu trả lời, tải về trước khi thêm các ô xuất ở dưới. Đính kèm tệp này qua **Add Input** dưới dạng dữ liệu riêng tư, rồi dùng đường dẫn thực tế mà Kaggle hiển thị. Giữ nguyên GPU và Internet. Các lệnh dưới đây chạy lại notebook và tạo tệp đã chạy để tải từ `/kaggle/working`.
+Tải tệp `.ipynb` đã điền TODO và câu trả lời. Tạo **một notebook Kaggle mới chỉ để xuất bài** và bật GPU cùng Internet. Trong notebook mới, đính kèm tệp đã tải qua **Add Input** dưới dạng dữ liệu riêng tư. Thêm hai ô bên dưới và thay đường dẫn bằng đường dẫn Kaggle hiển thị. Hai ô này chạy lại bài và lưu notebook có kết quả cùng ZIP vào `/kaggle/working`.
 
 ```python
 from pathlib import Path
@@ -37,7 +37,7 @@ copyfile(source, "/kaggle/working/day19_nguon.ipynb")
 !python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output lab_day19_student.ipynb day19_nguon.ipynb
 ```
 
-Nếu môi trường thiếu `nbconvert`, chạy `%pip install nbconvert ipykernel` trong một ô rồi thử lại. Sau khi lệnh hoàn tất, tải `lab_day19_student.ipynb` và `submission.zip` từ **Output**. Tải hai tệp của cùng lượt chạy. Lượt xuất này có thể phải train lại nếu phiên không còn checkpoint phù hợp.
+Nếu môi trường thiếu `nbconvert`, thêm ô `%pip install nbconvert ipykernel` trước hai ô xuất. Chọn **Save Version → Save & Run All** trong notebook mới. Phiên này chạy lại toàn bộ bài, gồm ba lượt train M0, A và B. Khi xong, tải `lab_day19_student.ipynb` và `submission.zip` từ **Output** của cùng phiên bản.
 
 </details>
 
@@ -45,7 +45,7 @@ Nếu môi trường thiếu `nbconvert`, chạy `%pip install nbconvert ipykern
 
 | Dấu hiệu | Việc cần kiểm tra |
 |---|---|
-| GPU không chọn được hoặc ô kiểm tra báo `device = cpu` | Xem tùy chọn xác minh tài khoản và hạn mức GPU trong Kaggle. Nếu chưa có GPU, dùng Colab T4 hoặc thử lại khi có GPU. Bản chạy CPU 3 epoch dùng để kiểm tra. |
+| GPU không chọn được hoặc ô kiểm tra báo `device = cpu` | Xem tùy chọn xác minh tài khoản và hạn mức GPU trong Kaggle. Nếu chưa có GPU, dùng GPU trên Colab hoặc thử lại khi có GPU. Bản chạy CPU 3 epoch dùng để kiểm tra. |
 | Ô cài đặt báo không tải được gói, hoặc ô 0.3 không tải được ZIP | Kiểm **Settings → Internet**. Bật Internet rồi chạy lại ô lỗi. Nếu tài khoản vẫn không mở được kết nối, chuyển sang Colab và chạy lại từ Phần 0. |
 | `Read-only file system` hoặc `Permission denied` khi tạo `d19/` | Chạy `%cd /kaggle/working` trước khi chạy ô 0.3. `/kaggle/input` là nơi đọc dữ liệu đính kèm. |
 | Phiên mới không thấy `submission.zip` | Kiểm đúng phiên bản **Save & Run All** đã chạy thành công và ô cuối có thông báo đóng gói. Tab **Output** hiển thị tệp của phiên bản đó. |

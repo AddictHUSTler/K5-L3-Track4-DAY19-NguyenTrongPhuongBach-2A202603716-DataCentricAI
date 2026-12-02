@@ -16,7 +16,7 @@ Bám sát bài giảng *Data-Centric AI & Data Pipelines*. Mỗi tiêu chí đư
 | 9 | 5 | Danh sách gửi nằm trong ngân sách, `LY_DO_POOL` nêu đánh đổi (số phiên tối, mẫu nền, trần mỗi phiên). Nếu hết suất ở Phần 3, giải thích vì sao pool rỗng và A/B có cùng dữ liệu. | 4 |
 | 10 | 6 | `TIEU_CHI_DAT` có ngưỡng cụ thể và được khoá **trước** khi train (`khoa_luc` trong `ket_qua.json` sớm hơn thời điểm train A) | 4 |
 | 11 | 6 | `bootstrap_phien` qua bộ kiểm tra (rút lại phiên, không rút lại khung) | 6 |
-| 12 | 6 | A và B train xong trên GPU (15 epoch, imgsz 640). Bảng trên cùng test niêm phong có recall người lát tối, số người và số phiên có người. | 6 |
+| 12 | 6 | A và B train xong trên GPU CUDA (15 epoch, `imgsz=640`). Bảng trên cùng test niêm phong có recall người lát tối, số người và số phiên có người. | 6 |
 | 13 | 7 | `bam_noi_dung` qua bộ kiểm tra và dòng `✅ Dựng lại từ đĩa` khớp băm của manifest | 6 |
 | 14 | Q1–Q10 | 10 câu × 2 điểm: đúng trọng tâm, **dẫn số liệu từ lần chạy của chính bạn** khi câu hỏi yêu cầu | 20 |
 | 15 | Toàn bài | Tái lập được: chạy lại từ đầu trên Colab hoặc Kaggle, không ô nào lỗi, notebook nộp còn nguyên output | 6 |

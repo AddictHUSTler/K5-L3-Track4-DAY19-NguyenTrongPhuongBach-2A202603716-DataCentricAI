@@ -26,14 +26,14 @@ Bạn có thể chạy cùng một notebook trên **Google Colab** hoặc **Kagg
 ### Google Colab
 
 1. Mở bản phát hành trên Colab, rồi chọn **File → Save a copy in Drive**.
-2. `Runtime → Change runtime type → T4 GPU`.
+2. Chọn GPU trong **Runtime → Change runtime type**. Ưu tiên T4 nếu có.
 3. Chạy 5 ô của **Phần 0**. Ô 0.3 tải và dựng dữ liệu (3–5 phút), ô 0.4 train mô hình của nhóm trước (khoảng 4 phút).
    Trong lúc chờ, đọc trước Phần 1.
 4. Làm từ Phần 1 đến Phần 7 theo thứ tự. Phần sau dùng kết quả của phần trước.
 
 **Duyệt bản local.** Nút Colab ở đầu README mở notebook từ nhánh `main`. Để chạy một bản đang sửa, chọn **File → Upload notebook** trong Colab và tải lên [tệp notebook của bản đang duyệt](lab_day19_student.ipynb) từ máy.
 
-Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). Không có GPU thì notebook chạy thử với 3 epoch. Dùng T4 và 15 epoch cho bản nộp.
+Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). Không có GPU thì notebook chạy thử với 3 epoch. Bản nộp cần GPU CUDA, 15 epoch và `imgsz=640`.
 
 ---
 
@@ -96,7 +96,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 |---|---|
 | Điền `kiem_hinh_hoc` (2 chỗ), `cat_vao_anh` (2 chỗ) | Hai dòng ✅ và `✅ Phần 3 xong`. |
 | Đọc ba bảng theo lô và kiểm ảnh | Tìm hộp tràn biên, phân bố lớp bất thường và dự đoán của M0 chưa khớp với nhãn. Dùng các hộp nét đứt để kiểm tra trường hợp nghi bỏ sót. |
-| Điền `QUYET_DINH` + `LY_DO` cho mọi lô có lỗi. Trả lời **Q4**, **Q5**. | Xem số khung sau khi bỏ trùng và số suất cần để gán lại cả lô. Ghi mỗi quyết định vào biên bản, sau đó kiểm số lỗi hình học còn lại. |
+| Điền `QUYET_DINH` + `LY_DO` cho mọi lô có lỗi. Trả lời **Q4**, **Q5**. | Xem số khung sau khi bỏ trùng và số suất cần để gán lại cả lô. Xem biên bản và số lỗi hình học còn lại. Chạy lại ô 3B để sửa lý do sẽ dùng lại nhãn đã nhận. |
 
 ### Phần 4 — Tăng cường (10')
 | Việc | Bạn đã làm đúng khi |
@@ -108,7 +108,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `chon_ket_hop` (2 chỗ) | `✅ chon_ket_hop đạt`. |
-| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất người và số khung tối đa mỗi phiên. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
+| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất người và số khung tối đa mỗi phiên. Cột `khung_thuoc_phien_toi` đếm các khung từ phiên được phân loại là tối. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
 
 ### Phần 6 — A/B (20')
 | Việc | Bạn đã làm đúng khi |
@@ -120,7 +120,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 ### Phần 7 — Phiên bản (5')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
-| Điền `bam_noi_dung` (1 chỗ), chạy ô manifest. Trả lời **Q10**. | `✅ Dựng lại từ đĩa: … | manifest: …` với hai dấu băm giống nhau. |
+| Điền `bam_noi_dung` (1 chỗ), chạy ô manifest. Trả lời **Q10**. | Hai mã băm ở `Dựng lại từ đĩa` và `manifest` phải giống nhau. |
 
 Ô `final_report()` tự kiểm hiện vật trước khi đóng gói. Phao được ghi riêng trong JSON. Coach chấm nội dung bằng notebook, hai JSON và rubric.
 
@@ -131,7 +131,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 Xem [rubric](rubric.md) (100 điểm lõi + tối đa 10 điểm bonus) và [quy cách nộp](SUBMISSION.md).
 Mẫu tên repo dùng mã `L3`. Xem thông báo LMS hoặc Key Coach về hình thức cá nhân hay nhóm, tên repo, quyền truy cập và hạn nộp theo giờ Việt Nam (GMT+7).
 
-Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm theo [các bước tải và kiểm tệp trước khi nộp](SUBMISSION.md#tải-và-kiểm-tệp-trước-khi-nộp).
+Chạy lại notebook trên GPU CUDA và chờ ô cuối báo đã tạo ZIP. Làm theo [các bước tải và kiểm tệp trước khi nộp](SUBMISSION.md#tải-và-kiểm-tệp-trước-khi-nộp).
 
 ---
 
@@ -139,7 +139,7 @@ Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm the
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| `⚠️ Không thấy GPU` | Bật T4 trong runtime Colab hoặc trong cài đặt Kaggle, rồi chạy lại từ Phần 0. Xem [cách kiểm GPU và lỗi Windows](GUIDE_KAGGLE_WINDOWS.md). |
+| `⚠️ Không thấy GPU` | Bật GPU trong runtime Colab hoặc trong cài đặt Kaggle, rồi chạy lại từ Phần 0. Xem [cách kiểm GPU và lỗi Windows](GUIDE_KAGGLE_WINDOWS.md). |
 | Ô 0.3 bị ngắt khi tải, giải nén hoặc dựng dữ liệu | Chạy lại ô 0.3. Notebook dùng lại ZIP đã tải và giải nén lại nếu thư mục còn thiếu tệp. |
 | `⛔ Phần 2 chưa xong: …` | Ô chốt, không phải lỗi hệ thống. Đọc dòng ❌ phía trên, mở 💡. Hết giờ thì dùng phao. |
 | `⛔ Vượt ngân sách` | Bạn đã tiêu suất ở Phần 3. Giảm danh sách gửi ở Phần 5 (chạy lại ô "Cùng ngân sách, hai hàng chờ" để xem `CON`). |

@@ -9,8 +9,10 @@ Xem ô Day 19 trên LMS hoặc thông báo của Key Coach để biết hình th
 
 ## Tải và kiểm tệp trước khi nộp
 
-- **Colab.** Chạy lại trên T4 bằng **Runtime → Restart session and run all**. Tải notebook qua **File → Download → Download .ipynb**. Mở bảng **Files**, bấm chuột phải vào `submission.zip` và chọn **Download**.
-- **Kaggle.** Chạy lại trên T4 bằng **Save Version → Save & Run All**. Tải notebook còn kết quả hiển thị và ZIP của cùng phiên bản theo [cách tải bài từ Kaggle](GUIDE_KAGGLE_WINDOWS.md#lưu-và-tải-bài-từ-kaggle).
+Bản nộp cần chạy trên GPU CUDA với 15 epoch và `imgsz=640`. Ưu tiên T4 nếu có.
+
+- **Colab.** Chạy lại bằng **Runtime → Restart session and run all**. Tải notebook qua **File → Download → Download .ipynb**. Mở bảng **Files**, bấm chuột phải vào `submission.zip` và chọn **Download**.
+- **Kaggle.** Chạy lại bằng **Save Version → Save & Run All**. Tải notebook còn kết quả hiển thị và ZIP của cùng phiên bản theo [cách tải bài từ Kaggle](GUIDE_KAGGLE_WINDOWS.md#lưu-và-tải-bài-từ-kaggle).
 
 Đặt tên notebook đã chạy là `lab_day19_student.ipynb`. Giải nén ZIP rồi chép thư mục `submission/` và notebook vào gốc repo nộp. Kiểm đủ ba tệp sau:
 
