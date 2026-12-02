@@ -78,13 +78,13 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 |---|---|
 | Điền `do_sang` (2 chỗ) | `✅ do_sang đạt`, `✅ Phần 1 xong`. |
 | Đọc bảng khung/phiên theo ánh sáng | Train thô có rất ít khung tối và chỉ vài phiên tối; pool và test có nhiều phiên tối hơn hẳn. Đọc cả cột `so_phien`, không chỉ `so_khung`. |
-| Đo M0 bốn cách. Trả lời **Q1**. | Ghi bốn giá trị mAP50 từ lần chạy của bạn. Tách recall chung và recall người theo lát sáng/tối, kèm số khung, số người và số phiên có người. |
+| Đo M0 bốn cách. Trả lời **Q1**. | Ghi bốn giá trị mAP50 từ lần chạy của bạn. Tách recall chung và recall người theo lát sáng/tối, kèm số khung, số người và số phiên có người. Xem thêm số khung tối theo từng phiên. |
 
 ### Phần 2 — Rò rỉ (20')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
-| Điền `dhash` (2 chỗ), `phien_chong` (2 chỗ), `chia_theo_phien` (2 chỗ) | Ba dòng ✅ và `✅ Phần 2 xong`. |
-| Chạy ô tìm bản trùng | Ít nhất 6 nhóm trùng SHA-256 (cùng phiên, cùng `t`, một bản ở train một bản ở val) và 2 cặp gần trùng dHash nằm dưới tên phiên `PX001`, `PX002`. |
+| Điền `dhash` (2 chỗ), `phien_chong` (2 chỗ), `chia_theo_phien` (2 chỗ) | Kiểm `✅ Phần 2A xong` trước khi tìm ảnh trùng và `✅ Phần 2 xong` trước khi chia lại dữ liệu. |
+| Chạy ô tìm bản trùng | Ít nhất 6 nhóm trùng SHA-256 (cùng phiên, cùng `t`, một bản ở train một bản ở val) và 2 cặp gần trùng do nhập lại nằm dưới tên phiên `PX001`, `PX002`. dHash cũng có thể báo các cặp ảnh giống nhau của VisDrone. |
 | Chạy ô sửa chia tập. Trả lời **Q2**, **Q3**. | Ba dòng `phiên chồng tập`: thô > 0, chỉ bỏ bản trùng vẫn > 0, chia lại theo phiên = 0; bảng "Sau khi sửa" có phiên tối ở cả train lẫn val. |
 
 ### Phần 3 — Nhãn (20')
@@ -104,7 +104,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `chon_ket_hop` (2 chỗ) | `✅ chon_ket_hop đạt`. |
-| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất và số khung tối đa mỗi phiên. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
+| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất người và số khung tối đa mỗi phiên. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
 
 ### Phần 6 — A/B (20')
 | Việc | Bạn đã làm đúng khi |
