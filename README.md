@@ -81,7 +81,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `do_sang` (2 chỗ) | `✅ do_sang đạt`, `✅ Phần 1 xong`. |
-| Đọc bảng khung/phiên theo ánh sáng | Train thô có rất ít khung tối và chỉ vài phiên tối; pool và test có nhiều phiên tối hơn hẳn. Đọc cả cột `so_phien`, không chỉ `so_khung`. |
+| Đọc bảng khung/phiên theo ánh sáng | So tỷ lệ khung tối (`ty_le_khung_%`) và số phiên có ít nhất một khung tối (`so_phien_co_khung`) giữa train thô, pool và test. Một phiên có thể xuất hiện ở cả dòng sáng và tối. Phần 2 và 5 phân loại mỗi phiên theo trung vị độ sáng của các khung trong phiên. |
 | Đo M0 bốn cách. Trả lời **Q1**. | Ghi bốn giá trị mAP50 từ lần chạy của bạn. Tách recall chung và recall người theo lát sáng/tối, kèm số khung, số người và số phiên có người. Xem thêm số khung tối theo từng phiên. |
 
 ### Phần 2 — Rò rỉ (20')
@@ -140,11 +140,12 @@ Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm the
 | Hiện tượng | Cách xử lý |
 |---|---|
 | `⚠️ Không thấy GPU` | Bật T4 trong runtime Colab hoặc trong cài đặt Kaggle, rồi chạy lại từ Phần 0. Xem [cách kiểm GPU và lỗi Windows](GUIDE_KAGGLE_WINDOWS.md). |
-| Ô 0.3 đứt mạng giữa chừng | Chạy lại ô đó; file đã tải xong không tải lại. |
+| Ô 0.3 bị ngắt khi tải, giải nén hoặc dựng dữ liệu | Chạy lại ô 0.3. Notebook dùng lại ZIP đã tải và giải nén lại nếu thư mục còn thiếu tệp. |
 | `⛔ Phần 2 chưa xong: …` | Ô chốt, không phải lỗi hệ thống. Đọc dòng ❌ phía trên, mở 💡. Hết giờ thì dùng phao. |
 | `⛔ Vượt ngân sách` | Bạn đã tiêu suất ở Phần 3. Giảm danh sách gửi ở Phần 5 (chạy lại ô "Cùng ngân sách, hai hàng chờ" để xem `CON`). |
 | Muốn gửi lại danh sách khác ở Phần 5 | Danh sách đã gửi là quyết định cuối của phiên. Muốn chọn lại, chạy từ đầu bằng **Restart session and run all** trên Colab hoặc **Save & Run All** trên Kaggle. |
-| `⛔ Test đã bị thay đổi` | Dùng runtime sạch, chạy lại từ Phần 0 để dựng và niêm phong test trước khi đo. |
+| Ô 0.3 báo D19-thô thiếu dữ liệu hoặc test lệch niêm phong | Đổi tên thư mục `d19/` thành `d19-cu/` và giữ hai ZIP trong `visdrone_goc/`. Chạy lại từ Phần 0 để dựng đủ dữ liệu và niêm phong test. |
+| `⛔ Test đã bị thay đổi` khi đo | Khởi động lại phiên chạy, đổi tên `d19/` thành `d19-cu/` và chạy lại từ Phần 0. |
 | `⛔ GIAO_THUC đã bị sửa sau khi khoá` | Đừng sửa `GIAO_THUC` sau ô 6A. Muốn đổi luật "đạt" thì phải làm lại từ ô 6A **và** train lại. |
 | Phiên chạy bị ngắt lúc train | Kết nối lại và chạy lại notebook. Nếu phiên còn dữ liệu, notebook dùng lại checkpoint hoàn tất khi dữ liệu và cấu hình khớp. |
 

@@ -26,7 +26,16 @@ Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
 ## Nộp URL trên LMS
 
 1. Xác nhận quyền truy cập repo với Key Coach. Nếu notebook có ảnh VisDrone và cần chia sẻ công khai, hỏi Key Coach trước khi đăng. Xem [thông tin quyền sử dụng của AISKYEYE](https://aiskyeye.com/data-protection/).
-2. Commit và push. Mở URL repo trên GitHub để kiểm notebook và hai JSON đã xuất hiện.
-3. Dán URL vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Nộp qua LMS, không mở PR vào repo đề.
+2. Từ gốc repo, đưa ba tệp bắt buộc vào vùng chờ commit và kiểm tra danh sách.
+
+   ```bash
+   git add -- lab_day19_student.ipynb submission/ket_qua.json submission/manifest_D19-v2.json
+   git diff --cached --name-only
+   ```
+
+   Nếu làm bonus, thêm `submission/bonus.md`. Nếu lớp yêu cầu hồ sơ nhóm, thêm `TEAM.md`.
+
+3. Commit và push. Mở URL repo trên GitHub để kiểm notebook và hai JSON đã xuất hiện.
+4. Dán URL vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Nộp qua LMS, không mở PR vào repo đề.
 
 Notebook và JSON cung cấp bằng chứng để Coach chấm theo [rubric](rubric.md). Trạng thái phao được ghi theo từng hàm.
