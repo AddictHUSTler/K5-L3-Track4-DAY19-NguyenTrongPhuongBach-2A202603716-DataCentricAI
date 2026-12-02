@@ -1,0 +1,8 @@
+d19/
+visdrone_goc/
+runs_d19/
+submission/
+submission.zip
+*.pt
+.ipynb_checkpoints/
+.DS_Store
