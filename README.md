@@ -59,8 +59,8 @@ Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). 
 | 🔮 **Dự đoán** | Ghi dự đoán *trước khi* chạy ô. Không chấm điểm. |
 | 🧩 **TODO** | Điền code vào chỗ có `...` (mỗi chỗ một dòng). Chạy ô là có phản hồi ✅ / ❌. |
 | 💡 **Gợi ý** | Bấm để mở. Kẹt quá 3 phút thì mở. |
-| 🚦 **Chốt** | Ô `gate("2")` cuối mỗi phần. Còn hàm chưa đạt thì notebook dừng ở đó. |
-| 🛟 **Phao** | Hết giờ: `gate("2", lifeline=True)` mượn bản thư viện để đi tiếp. Hàm mượn phao được 0 điểm; làm xong sau thì chạy lại ô TODO. |
+| 🚦 **Chốt** | Ô `gate(...)` kiểm các hàm cần cho bước tiếp theo. Nếu còn hàm chưa đạt, notebook dừng ở ô này. |
+| 🛟 **Phao** | Giữ nguyên mã phần trong ô `gate(...)` đang báo lỗi và thêm `lifeline=True`. Ví dụ `gate("2A", lifeline=True)`. Hàm mượn phao được 0 điểm. Khi làm xong, chạy lại ô TODO. |
 | 📝 **Biên bản** | Mỗi quyết định sửa dữ liệu thành một dòng trong `BIEN_BAN` (đối tượng · trước · bằng chứng · hành động · kiểm sau). |
 | ❓ **Câu hỏi** | Q1–Q10, trả lời 2–5 câu, **dẫn số liệu của chính bạn**. |
 | ⭐ | Nâng cao, có điểm bonus. |
@@ -102,13 +102,13 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `lat_ngang_yolo` (1 chỗ) | `✅ lat_ngang_yolo đạt`; hình giữa có hộp bám đúng vật sau khi lật; hình phải tối hẳn (độ sáng dưới 70). |
-| Chạy ô cổng nguồn. Trả lời **Q6**. | Dòng `⛔ Cổng nguồn chặn: [('A0001', 'test', 'aug')]` và `train nhận aug có cha: True`. |
+| Chạy ô cổng nguồn. Xem hai ảnh tối ở cuối ô và trả lời **Q6**. | Dòng `⛔ Cổng nguồn chặn: [('A0001', 'test', 'aug')]` và `train nhận aug có cha: True`. |
 
 ### Phần 5 — Chọn khung (20')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `chon_ket_hop` (2 chỗ) | `✅ chon_ket_hop đạt`. |
-| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất người và số khung tối đa mỗi phiên. Cột `khung_thuoc_phien_toi` đếm các khung từ phiên được phân loại là tối. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
+| So hai hàng chờ. Kiểm danh sách và số suất ở ô xem trước rồi chạy ô chốt. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất người và số khung tối đa mỗi phiên. Cột `khung_thuoc_phien_toi` đếm các khung từ phiên được phân loại là tối. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
 
 ### Phần 6 — A/B (20')
 | Việc | Bạn đã làm đúng khi |
@@ -142,7 +142,7 @@ Chạy lại notebook trên GPU CUDA và chờ ô cuối báo đã tạo ZIP. L�
 | `⚠️ Không thấy GPU` | Bật GPU trong runtime Colab hoặc trong cài đặt Kaggle, rồi chạy lại từ Phần 0. Xem [cách kiểm GPU và lỗi Windows](GUIDE_KAGGLE_WINDOWS.md). |
 | Ô 0.3 bị ngắt khi tải, giải nén hoặc dựng dữ liệu | Chạy lại ô 0.3. Notebook dùng lại ZIP đã tải và giải nén lại nếu thư mục còn thiếu tệp. |
 | `⛔ Phần 2 chưa xong: …` | Ô chốt, không phải lỗi hệ thống. Đọc dòng ❌ phía trên, mở 💡. Hết giờ thì dùng phao. |
-| `⛔ Vượt ngân sách` | Bạn đã tiêu suất ở Phần 3. Giảm danh sách gửi ở Phần 5 (chạy lại ô "Cùng ngân sách, hai hàng chờ" để xem `CON`). |
+| `⛔ Danh sách cần … suất, chỉ còn …` | Giảm số ID trong `DE_XUAT_POOL`. Chạy lại ô xem trước để kiểm số suất trước khi chốt. |
 | Muốn gửi lại danh sách khác ở Phần 5 | Danh sách đã gửi là quyết định cuối của phiên. Muốn chọn lại, chạy từ đầu bằng **Restart session and run all** trên Colab hoặc **Save & Run All** trên Kaggle. |
 | Ô 0.3 báo D19-thô thiếu dữ liệu hoặc test lệch niêm phong | Đổi tên thư mục `d19/` thành `d19-cu/` và giữ hai ZIP trong `visdrone_goc/`. Chạy lại từ Phần 0 để dựng đủ dữ liệu và niêm phong test. |
 | `⛔ Test đã bị thay đổi` khi đo | Khởi động lại phiên chạy, đổi tên `d19/` thành `d19-cu/` và chạy lại từ Phần 0. |

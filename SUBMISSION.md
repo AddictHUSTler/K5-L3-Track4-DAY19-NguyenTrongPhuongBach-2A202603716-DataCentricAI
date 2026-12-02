@@ -14,7 +14,7 @@ Bản nộp cần chạy trên GPU CUDA với 15 epoch và `imgsz=640`. Ưu tiê
 - **Colab.** Chạy lại bằng **Runtime → Restart session and run all**. Tải notebook qua **File → Download → Download .ipynb**. Mở bảng **Files**, bấm chuột phải vào `submission.zip` và chọn **Download**.
 - **Kaggle.** Chạy lại bằng **Save Version → Save & Run All**. Tải notebook còn kết quả hiển thị và ZIP của cùng phiên bản theo [cách tải bài từ Kaggle](GUIDE_KAGGLE_WINDOWS.md#lưu-và-tải-bài-từ-kaggle).
 
-Đặt tên notebook đã chạy là `lab_day19_student.ipynb`. Giải nén ZIP rồi chép thư mục `submission/` và notebook vào gốc repo nộp. Kiểm đủ ba tệp sau:
+Đặt tên notebook đã chạy là `lab_day19_student.ipynb`. Giải nén ZIP và kiểm đủ ba tệp để chép vào repo nộp.
 
 ```text
 lab_day19_student.ipynb
@@ -25,10 +25,16 @@ submission/
 
 Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
 
+## Chuẩn bị repo nộp bài
+
+1. Tạo hoặc mở repo nộp bài trên GitHub theo tên và quyền truy cập lớp yêu cầu. Nếu notebook có ảnh VisDrone và cần chia sẻ công khai, hỏi Key Coach trước khi đăng. Xem [thông tin quyền sử dụng của AISKYEYE](https://aiskyeye.com/data-protection/).
+2. Mở thư mục repo nộp trên máy. Nếu chưa có, sao chép URL HTTPS từ nút **Code** của repo đó. Chạy `git clone URL_HTTPS_REPO_NOP` với URL vừa sao chép, rồi mở thư mục mới tạo.
+3. Từ thư mục này, chạy `git remote -v`. Dòng `origin` có nhãn `(push)` phải trỏ đúng repo nộp trên GitHub. Nếu URL là của repo đề, chuyển sang thư mục repo nộp rồi kiểm tra lại.
+4. Chép notebook đã chạy và thư mục `submission/` đã giải nén vào gốc repo nộp.
+
 ## Nộp URL trên LMS
 
-1. Xác nhận quyền truy cập repo với Key Coach. Nếu notebook có ảnh VisDrone và cần chia sẻ công khai, hỏi Key Coach trước khi đăng. Xem [thông tin quyền sử dụng của AISKYEYE](https://aiskyeye.com/data-protection/).
-2. Từ gốc repo, đưa ba tệp bắt buộc vào vùng chờ commit và kiểm tra danh sách.
+1. Từ gốc repo nộp, đưa ba tệp bắt buộc vào vùng chờ commit và kiểm tra danh sách.
 
    ```bash
    git add -- lab_day19_student.ipynb submission/ket_qua.json submission/manifest_D19-v2.json
@@ -37,7 +43,7 @@ Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
 
    Nếu làm bonus, thêm `submission/bonus.md`. Nếu lớp yêu cầu hồ sơ nhóm, thêm `TEAM.md`.
 
-3. Commit và push. Mở URL repo trên GitHub để kiểm notebook và hai JSON đã xuất hiện.
-4. Dán URL vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Nộp qua LMS, không mở PR vào repo đề.
+2. Commit và push lên nhánh nộp của lớp hoặc nhánh mặc định của repo nếu lớp không chỉ định. Mở repo trên GitHub để kiểm notebook và hai JSON đã xuất hiện.
+3. Dán URL vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Nộp qua LMS, không mở PR vào repo đề.
 
 Notebook và JSON cung cấp bằng chứng để Coach chấm theo [rubric](rubric.md). Trạng thái phao được ghi theo từng hàm.
