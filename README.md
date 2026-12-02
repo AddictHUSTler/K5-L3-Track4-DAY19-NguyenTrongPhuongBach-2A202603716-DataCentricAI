@@ -79,13 +79,13 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 |---|---|
 | Điền `do_sang` (2 chỗ) | `✅ do_sang đạt`, `✅ Phần 1 xong`. |
 | Đọc bảng khung/phiên theo ánh sáng | Train thô có rất ít khung tối và chỉ vài phiên tối; pool và test có nhiều phiên tối hơn hẳn. Đọc cả cột `so_phien`, không chỉ `so_khung`. |
-| Đo M0 bốn cách. Trả lời **Q1**. | Bảng 4 dòng: mAP50 val thô cao nhất, test sáng thấp hơn, test tối thấp nhất; dòng recall in số khung, số vật, số phiên của lát tối. |
+| Đo M0 bốn cách. Trả lời **Q1**. | Bảng 4 dòng mAP50 và hai dòng recall (mọi lớp, riêng `nguoi`); dòng cuối liệt kê số khung tối theo phiên. Đừng ngạc nhiên nếu các con số không "kể" đúng câu chuyện của đội vận hành: Q1 hỏi chính điều đó. |
 
 ### Phần 2 — Rò rỉ (20')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
-| Điền `dhash` (2 chỗ), `phien_chong` (2 chỗ), `chia_theo_phien` (2 chỗ) | Ba dòng ✅ và `✅ Phần 2 xong`. |
-| Chạy ô tìm bản trùng | Ít nhất 6 nhóm trùng SHA-256 (cùng phiên, cùng `t`, một bản ở train một bản ở val) và 2 cặp gần trùng dHash nằm dưới tên phiên `PX001`, `PX002`. |
+| Điền `dhash` (2 chỗ), rồi `phien_chong` (2 chỗ), `chia_theo_phien` (2 chỗ) | Ba dòng ✅, `✅ Phần 2A xong` và `✅ Phần 2 xong`. |
+| Chạy ô tìm bản trùng | 6 nhóm trùng SHA-256 (cùng phiên, cùng `t`, một bản ở train một bản ở val) và 4 cặp gần trùng dHash: 2 cặp nằm dưới tên phiên lạ `PX001`, `PX002` (bản nhập lại), 2 cặp là hai ảnh rất giống nhau trong cùng một phiên có sẵn của VisDrone. |
 | Chạy ô sửa chia tập. Trả lời **Q2**, **Q3**. | Ba dòng `phiên chồng tập`: thô > 0, chỉ bỏ bản trùng vẫn > 0, chia lại theo phiên = 0; bảng "Sau khi sửa" có phiên tối ở cả train lẫn val. |
 
 ### Phần 3 — Nhãn (20')
@@ -105,7 +105,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `chon_ket_hop` (2 chỗ) | `✅ chon_ket_hop đạt`. |
-| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | Bảng so hai hàng chờ: chính sách K phủ nhiều phiên hơn, có khung "không đề xuất", không phiên nào quá 4 khung; dòng `📨 Đã gửi … còn …/60 suất`. |
+| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | Bảng so hai hàng chờ cùng 60 suất: chính sách H dồn nhiều khung vào ít phiên và bỏ qua mọi khung "không đề xuất người"; chính sách K phủ nhiều phiên (cả phiên tối) hơn, có vài khung không đề xuất người, không phiên nào quá 4 khung. Dòng `📨 Đã gửi … còn …/60 suất`. |
 
 ### Phần 6 — A/B (20')
 | Việc | Bạn đã làm đúng khi |
