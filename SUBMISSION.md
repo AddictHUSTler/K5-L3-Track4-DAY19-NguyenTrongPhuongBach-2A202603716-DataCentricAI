@@ -7,11 +7,26 @@ Xem ô Day 19 trên LMS hoặc thông báo của Key Coach để biết Level/l�
 - Cá nhân dùng `K5-<Level/Lop>-Track4-DAY19-HoVaTen-MSSV-DataCentricAI`.
 - Nhóm dùng `K5-<Level/Lop>-Track4-DAY19-TenNhom-DataCentricAI`. Dùng `TEAM.md` và nộp link theo quy định của lớp.
 
-## Kiểm tệp trước khi nộp
+## Tải và kiểm tệp trước khi nộp
 
-1. Chạy lại notebook trên T4. Giữ output của lần chạy và tải `lab_day19_student.ipynb` đã chạy và `submission.zip` khi ô cuối báo đã đóng gói.
-2. Giải nén ZIP. Repo nộp phải có notebook, `submission/ket_qua.json` và `submission/manifest_D19-v2.json`. Nếu làm bài viết bonus, đặt nội dung tại `submission/bonus.md`.
-3. Commit và push các tệp. Mở URL repo trên GitHub và kiểm tra đủ hai JSON cùng notebook. Cấp quyền cho người chấm theo hướng dẫn của lớp. Trước khi đăng công khai output có ảnh VisDrone, xác nhận với Key Coach rằng cách chia sẻ phù hợp [điều khoản dữ liệu](https://aiskyeye.com/data-protection/).
-4. Dán URL repo vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Không mở PR vào repo đề.
+1. Chạy lại notebook trên T4 bằng **Runtime → Restart session and run all**. Chờ ô cuối báo đã tạo `submission.zip`.
+2. Tải notebook qua **File → Download → Download .ipynb**. Giữ nguyên kết quả hiển thị của lần chạy và đặt tên tệp là `lab_day19_student.ipynb`.
+3. Mở bảng **Files** ở bên trái Colab. Bấm chuột phải vào `submission.zip` và chọn **Download**.
+4. Giải nén ZIP, chép thư mục `submission/` và notebook vào gốc repo nộp. Kiểm đủ ba tệp sau:
+
+   ```text
+   lab_day19_student.ipynb
+   submission/
+   ├── ket_qua.json
+   └── manifest_D19-v2.json
+   ```
+
+   Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
+
+## Nộp URL trên LMS
+
+1. Xác nhận quyền truy cập repo với Key Coach. Nếu notebook có ảnh VisDrone và cần chia sẻ công khai, hỏi Key Coach trước khi đăng. Xem [thông tin quyền sử dụng của AISKYEYE](https://aiskyeye.com/data-protection/).
+2. Commit và push. Mở URL repo trên GitHub để kiểm notebook và hai JSON đã xuất hiện.
+3. Dán URL vào ô Day 19 trên LMS và kiểm tra hệ thống đã ghi nhận bài nộp. Nộp qua LMS, không mở PR vào repo đề.
 
 Notebook và JSON cung cấp bằng chứng để Coach chấm theo [rubric](rubric.md). Trạng thái phao được ghi theo từng hàm.

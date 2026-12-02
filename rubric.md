@@ -27,13 +27,13 @@ không bị ảnh hưởng. Trạng thái nằm trong `ket_qua.json` (`"progress
 
 ## Chi tiết tiêu chí 6 — quyết định cho từng lô
 
-Mỗi lô 8/3 điểm (làm tròn trong tổng 8). Chấp nhận nhiều phương án nếu bằng chứng và cái giá được nêu rõ.
+Mỗi lô tối đa **8/3 điểm** nếu quyết định có bằng chứng và nêu được đánh đổi. Nửa điểm của một lô là **4/3 điểm**. Cộng ba lô rồi làm tròn tổng về số nguyên gần nhất, tối đa 8 điểm.
 
-| Lô | Lỗi | Hành động được chấp nhận | Không chấp nhận |
+| Lô | Đủ điểm | Nửa điểm | 0 điểm |
 |---|---|---|---|
-| L05 | Hộp chạm mép phải/dưới bị xuất tràn ra ngoài ảnh (`tran_bien`) | `cat_vao_anh` — sửa hình học tự động, có phép kiểm sau = 0 lỗi | `cach_ly` cả lô (bỏ dữ liệu tốt vì lỗi sửa được bằng máy) chỉ được nửa điểm |
-| L03 | Mọi xe hai bánh bị gán `nguoi` (0 % `xe_2_banh`) | `cach_ly` (rẻ, mất dữ liệu ban ngày) hoặc `gan_lai` nếu còn đủ suất cho cả lô sau bỏ trùng. Lý do phải dẫn bảng phân bố lớp theo lô | `cat_vao_anh` / `giu`; đổi lớp tự động `nguoi → xe_2_banh` (không có cách tách người đi bộ thật) |
-| L07 | Ca đêm: khoảng một nửa số người không có hộp | `gan_lai` (tốn suất, giữ phiên tối) hoặc `cach_ly` (mất phiên tối của train). Lý do phải dẫn bảng bất đồng mô hình–nhãn **và** việc đã mở ảnh xem | `giu` (dạy mô hình rằng người trong bóng tối là nền); `cat_vao_anh` |
+| L05 · Hộp tràn biên | `cat_vao_anh`, kiểm lại còn 0 lỗi hình học | `cach_ly` cả lô và nêu số khung bị mất | Phương án khác hoặc thiếu bằng chứng |
+| L03 · Xe hai bánh bị gán thành người | `cach_ly` hoặc `gan_lai` nếu đủ suất cho cả lô sau bỏ trùng. Dẫn bảng phân bố lớp | — | Phương án khác hoặc thiếu bằng chứng |
+| L07 · Nhãn bỏ sót người trong ảnh tối | `gan_lai` hoặc `cach_ly`. Dẫn bảng dự đoán chưa khớp, kết quả kiểm ảnh và số phiên tối giữ lại hoặc mất đi | — | Phương án khác hoặc thiếu bằng chứng |
 
 ## Bonus (tuỳ chọn, tối đa 10 điểm)
 
@@ -45,12 +45,12 @@ Mỗi lô 8/3 điểm (làm tròn trong tổng 8). Chấp nhận nhiều phươn
 
 Không làm bonus không làm giảm điểm lõi.
 
-## Không cho điểm
+## Khi nào tiêu chí bị 0 điểm
 
-- Báo "B tốt hơn A" mà không đối chiếu đúng `TIEU_CHI_DAT` đã khoá, hoặc sửa tiêu chí sau khi thấy kết quả.
-- Lọc, sửa, hay "làm sạch" test; so mô hình trên hai test khác nhau.
-- Kết luận về hiện trường ban đêm từ một lát cắt có rất ít phiên mà không nêu khoảng tin cậy.
-- Dùng số đếm khung thay cho bằng chứng hiệu năng ("thêm 60 ảnh nên tốt hơn").
+- **Tiêu chí 4** nếu test đã bị lọc, sửa ảnh hoặc sửa nhãn.
+- **Tiêu chí 10** nếu ngưỡng chưa được khóa trước khi train A hoặc bị đổi sau khi xem kết quả.
+- **Tiêu chí 12** nếu A và B dùng hai tập test khác nhau hoặc bảng dùng test đã bị sửa.
+- **Q8 trong tiêu chí 14** nếu kết luận B đạt mà thiếu đối chiếu với ngưỡng đã khóa, dùng số ảnh thay cho kết quả đo, hoặc suy rộng kết luận về ban đêm từ ít phiên mà bỏ qua khoảng tin cậy.
 
 ## Nộp bài
 

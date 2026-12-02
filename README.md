@@ -1,13 +1,11 @@
 # Lab 19 — Sửa dữ liệu trước khi đổi mô hình (Track 4 · Data-Centric AI & Data Pipelines)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VinUni-AI20k/Track04-Day19-data-centric-ai/blob/main/lab_day19_student.ipynb)
+[![Mở bản phát hành trên Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VinUni-AI20k/Track04-Day19-data-centric-ai/blob/main/lab_day19_student.ipynb)
 
-> 🚁 Drone giám sát giao lộ phát hiện **người**, **xe hai bánh** và **xe khác**. Nhóm trước báo mAP50 trên val
-> "đủ để triển khai", nhưng đội vận hành báo **ban đêm drone bỏ sót người**. Trưởng nhóm muốn đổi sang mô hình lớn hơn.
-> Bạn có 120 phút và **60 suất gán nhãn**: sửa dữ liệu nào trước, và đo thế nào để biết đã sửa đúng?
+> Drone giám sát giao lộ phát hiện người, xe hai bánh và xe khác. Điểm phát hiện trung bình (`mAP50`) trên tập kiểm định (`val`) có vẻ đủ để triển khai, nhưng drone bỏ sót người vào ban đêm.
+> Bạn có **120 phút và 60 suất gán nhãn** để sửa dữ liệu và đo lại khả năng phát hiện người trong ảnh tối.
 
-Bài giảng sáng nay dùng lưới ký tự 16 × 10 để nhìn rõ từng quy tắc. Lab chiều đưa **đúng các quy tắc đó** sang ảnh thật và một
-detector thật:
+Trong lab, bạn dùng cùng mô hình để so kết quả trước và sau khi bổ sung ảnh từ kho chưa gán nhãn (`pool`). `mAP50` đo chất lượng phát hiện trung bình qua các lớp ở ngưỡng hộp chồng khớp (IoU) 0,50. Recall người là tỷ lệ người có nhãn mà mô hình phát hiện đúng.
 
 ```
 D19-thô ─▶ chẩn đoán theo lát cắt (Phần 1) ─▶ bản trùng + phiên chồng tập (2) ─▶ kiểm nhãn theo lô (3)
@@ -23,11 +21,13 @@ tải **VisDrone2019-DET** bản chính thức (train + val, khoảng 1,6 GB, t�
 
 ## Bắt đầu nhanh
 
-1. Bấm **Open in Colab**, rồi `File → Save a copy in Drive`.
+1. Mở bản phát hành trên Colab, rồi chọn **File → Save a copy in Drive**.
 2. `Runtime → Change runtime type → T4 GPU`.
 3. Chạy 5 ô của **Phần 0**. Ô 0.3 tải và dựng dữ liệu (3–5 phút), ô 0.4 train mô hình của nhóm trước (khoảng 4 phút).
    Trong lúc chờ, đọc trước Phần 1.
 4. Làm từ Phần 1 đến Phần 7 theo thứ tự. Phần sau dùng kết quả của phần trước.
+
+**Duyệt bản local.** Nút Colab ở đầu README mở notebook từ nhánh `main`. Để chạy một bản đang sửa, chọn **File → Upload notebook** trong Colab và tải lên [tệp notebook của bản đang duyệt](lab_day19_student.ipynb) từ máy.
 
 Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). Không có GPU thì notebook chạy thử với 3 epoch. Dùng T4 và 15 epoch cho bản nộp.
 
@@ -35,16 +35,16 @@ Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). 
 
 ## Lộ trình 120 phút
 
-| Phần | Nội dung | Bạn tự code / quyết định | Ứng với bài giảng | Phút |
-|---|---|---|---|---:|
-| 0 · Setup | Tải VisDrone, dựng D19-thô, **niêm phong test**, train M0 của nhóm trước | — | — | 10 |
-| 1 · Chẩn đoán | Bốn con số của cùng một mô hình: val thô, test, test sáng, test tối · đếm khung **và** phiên | `do_sang` | *Một điểm thấp, ba lời giải thích* · *Đếm cả khung hình lẫn lần quay* | 15 |
-| 2 · Rò rỉ | SHA-256 và dHash bắt bản trùng · phiên chồng tập · chia lại theo phiên, phân tầng sáng/tối | `dhash`, `phien_chong`, `chia_theo_phien` | *Xoá khung trùng có chặn hết rò rỉ không?* · *0,91 và 0,60* | 20 |
-| 3 · Nhãn | Kiểm hình học · phân bố lớp theo lô · bất đồng mô hình–nhãn · quyết định cho cả lô | `kiem_hinh_hoc`, `cat_vao_anh`, `QUYET_DINH` | *Một hộp đúng vị trí chưa chắc đúng lớp* · *Đừng để phép kiểm hình học bỏ qua vật bị thiếu* | 20 |
-| 4 · Tăng cường | Lật cả ảnh lẫn hộp · "đêm giả" · cổng nguồn chặn aug/sim khỏi test | `lat_ngang_yolo` | *Lật ảnh thì hộp cũng phải lật* · *Ảnh lật và cảnh dựng khác nhau ở đâu?* | 10 |
-| 5 · Chọn khung | Hai hàng chờ cùng ngân sách: chỉ bất định so với kết hợp (mẫu nền + trần mỗi phiên) | `chon_ket_hop`, danh sách gửi gán | *Không có hộp dự đoán, điểm tin cậy nằm ở đâu?* · *Có ba suất gán nhãn…* | 20 |
-| 6 · A/B | Khoá luật "đạt" trước khi train · A = v1, B = v1 + pool · recall, FP/khung, bootstrap theo phiên | `TIEU_CHI_DAT`, `bootstrap_phien` | *Làm sao biết ta đã sửa đúng lỗi?* | 20 |
-| 7 · Phiên bản | Manifest + băm nội dung, dựng lại từ đĩa phải khớp | `bam_noi_dung` | *Người khác có dựng lại đúng tập của bạn được không?* | 5 |
+| Phần | Việc cần làm | Phút |
+|---|---|---:|
+| 0 · Chuẩn bị | Tải VisDrone, dựng D19-thô, niêm phong test và train M0 | 10 |
+| 1 · Chẩn đoán | Đo M0 trên val thô, test toàn bộ, test sáng và test tối | 15 |
+| 2 · Rò rỉ | Tìm ảnh trùng và chia lại dữ liệu theo lần quay | 20 |
+| 3 · Nhãn | Xem lỗi theo lô và quyết định sửa, gán lại hoặc cách ly | 20 |
+| 4 · Tăng cường | Lật ảnh và hộp, làm tối ảnh, kiểm nguồn ảnh vào test | 10 |
+| 5 · Chọn khung | So hai cách chọn ảnh và gửi gán nhãn trong ngân sách còn lại | 20 |
+| 6 · A/B | Khóa ngưỡng đánh giá, train A và B rồi so kết quả | 20 |
+| 7 · Phiên bản | Xuất manifest và kiểm ảnh, nhãn đã lưu trên đĩa | 5 |
 
 ---
 
@@ -91,7 +91,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `kiem_hinh_hoc` (2 chỗ), `cat_vao_anh` (2 chỗ) | Hai dòng ✅ và `✅ Phần 3 xong`. |
-| Đọc ba bảng theo lô | Một lô có rất nhiều hộp `tran_bien`; một lô có 0 % `xe_2_banh`; một lô ca đêm có số "vật máy thấy mà nhãn không có" cao vượt trội. |
+| Đọc ba bảng theo lô và kiểm ảnh | Tìm hộp tràn biên, phân bố lớp bất thường và dự đoán của M0 chưa khớp với nhãn. Dùng các hộp nét đứt để kiểm tra trường hợp nghi bỏ sót. |
 | Điền `QUYET_DINH` + `LY_DO` cho mọi lô có lỗi. Trả lời **Q4**, **Q5**. | Xem số khung sau khi bỏ trùng và số suất cần để gán lại cả lô. Ghi mỗi quyết định vào biên bản, sau đó kiểm số lỗi hình học còn lại. |
 
 ### Phần 4 — Tăng cường (10')
@@ -110,8 +110,8 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `TIEU_CHI_DAT` **trước** khi train | Ghi ngưỡng số cho recall người trên lát tối và một chỉ số bảo vệ như mAP50 toàn tập. Kiểm dòng `🔒 Giao thức đã khóa`. |
-| Train A và B (mỗi lần khoảng 4 phút); điền `bootstrap_phien` (2 chỗ) trong lúc chờ | `✅ bootstrap_phien đạt`. |
-| Đánh giá. Trả lời **Q8**, **Q9**. | Bảng M0/A/B dùng cùng test. Đối chiếu recall người trên lát tối, số người, số phiên có người và khoảng tin cậy 95 % với ngưỡng đã khóa. |
+| Chạy ô 6B để train A và B. Trong lúc chờ, đọc 6C và soạn `bootstrap_phien` | Sau khi 6B chạy xong, chạy 6C và kiểm dòng `✅ bootstrap_phien đạt`. |
+| Chạy ô 6D. Sau khi có bảng, trả lời **Q8** và **Q9**. | Bảng M0/A/B dùng cùng test. Đối chiếu recall người trên lát tối, số người, số phiên có người và khoảng tin cậy 95 % với ngưỡng đã khóa. |
 
 ### Phần 7 — Phiên bản (5')
 | Việc | Bạn đã làm đúng khi |
@@ -127,9 +127,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 Xem [rubric](rubric.md) (100 điểm lõi + tối đa 10 điểm bonus) và [quy cách nộp](SUBMISSION.md).
 LMS hoặc Key Coach công bố Level/lớp, hình thức cá nhân hay nhóm, tên repo, quyền truy cập và hạn nộp theo giờ Việt Nam (GMT+7).
 
-1. Chạy `Runtime → Restart session and run all` trên GPU và xem thông báo cuối.
-2. Tải notebook đã chạy và `submission.zip`. Giải nén, kiểm hai JSON rồi đưa chúng lên repo cùng notebook.
-3. Mở URL repo để kiểm các tệp đã có trên GitHub. Nộp URL vào ô LMS Ngày 19.
+Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm theo [các bước tải và kiểm tệp trước khi nộp](SUBMISSION.md#tải-và-kiểm-tệp-trước-khi-nộp).
 
 ---
 
