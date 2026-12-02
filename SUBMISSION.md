@@ -2,26 +2,26 @@
 
 ## Xem thông báo của lớp
 
-Xem ô Day 19 trên LMS hoặc thông báo của Key Coach để biết Level/lớp, hình thức cá nhân hay nhóm, tên repo, cách cộng tác, quyền truy cập repo và hạn nộp theo GMT+7. Nếu lớp xác nhận dùng quy ước K5, áp dụng mẫu tương ứng trong [quy ước AI20K](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit):
+Xem ô Day 19 trên LMS hoặc thông báo của Key Coach để biết hình thức cá nhân hay nhóm, tên repo, cách cộng tác, quyền truy cập repo và hạn nộp theo GMT+7. Nếu lớp xác nhận dùng quy ước K5, áp dụng mẫu tương ứng trong [quy ước AI20K](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit):
 
-- Cá nhân dùng `K5-<Level/Lop>-Track4-DAY19-HoVaTen-MSSV-DataCentricAI`.
-- Nhóm dùng `K5-<Level/Lop>-Track4-DAY19-TenNhom-DataCentricAI`. Dùng `TEAM.md` và nộp link theo quy định của lớp.
+- Cá nhân dùng `K5-L3-Track4-DAY19-HoVaTen-MSSV-DataCentricAI`.
+- Nhóm dùng `K5-L3-Track4-DAY19-TenNhom-DataCentricAI`. Dùng `TEAM.md` và nộp link theo quy định của lớp.
 
 ## Tải và kiểm tệp trước khi nộp
 
-1. Chạy lại notebook trên T4 bằng **Runtime → Restart session and run all**. Chờ ô cuối báo đã tạo `submission.zip`.
-2. Tải notebook qua **File → Download → Download .ipynb**. Giữ nguyên kết quả hiển thị của lần chạy và đặt tên tệp là `lab_day19_student.ipynb`.
-3. Mở bảng **Files** ở bên trái Colab. Bấm chuột phải vào `submission.zip` và chọn **Download**.
-4. Giải nén ZIP, chép thư mục `submission/` và notebook vào gốc repo nộp. Kiểm đủ ba tệp sau:
+- **Colab.** Chạy lại trên T4 bằng **Runtime → Restart session and run all**. Tải notebook qua **File → Download → Download .ipynb**. Mở bảng **Files**, bấm chuột phải vào `submission.zip` và chọn **Download**.
+- **Kaggle.** Chạy lại trên T4 bằng **Save Version → Save & Run All**. Tải notebook còn kết quả hiển thị và ZIP của cùng phiên bản theo [cách tải bài từ Kaggle](GUIDE_KAGGLE_WINDOWS.md#lưu-và-tải-bài-từ-kaggle).
 
-   ```text
-   lab_day19_student.ipynb
-   submission/
-   ├── ket_qua.json
-   └── manifest_D19-v2.json
-   ```
+Đặt tên notebook đã chạy là `lab_day19_student.ipynb`. Giải nén ZIP rồi chép thư mục `submission/` và notebook vào gốc repo nộp. Kiểm đủ ba tệp sau:
 
-   Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
+```text
+lab_day19_student.ipynb
+submission/
+├── ket_qua.json
+└── manifest_D19-v2.json
+```
+
+Nếu làm bài viết bonus, đặt nội dung ở `submission/bonus.md`.
 
 ## Nộp URL trên LMS
 

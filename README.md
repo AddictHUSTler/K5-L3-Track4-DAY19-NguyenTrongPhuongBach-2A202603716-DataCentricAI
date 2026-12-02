@@ -21,6 +21,10 @@ tải **VisDrone2019-DET** bản chính thức (train + val, khoảng 1,6 GB, t�
 
 ## Bắt đầu nhanh
 
+Bạn có thể chạy cùng một notebook trên **Google Colab** hoặc **Kaggle**. Nếu dùng Kaggle hoặc chạy thử trên Windows, xem [hướng dẫn Kaggle và Windows](GUIDE_KAGGLE_WINDOWS.md).
+
+### Google Colab
+
 1. Mở bản phát hành trên Colab, rồi chọn **File → Save a copy in Drive**.
 2. `Runtime → Change runtime type → T4 GPU`.
 3. Chạy 5 ô của **Phần 0**. Ô 0.3 tải và dựng dữ liệu (3–5 phút), ô 0.4 train mô hình của nhóm trước (khoảng 4 phút).
@@ -125,7 +129,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 ## Chấm điểm và nộp bài
 
 Xem [rubric](rubric.md) (100 điểm lõi + tối đa 10 điểm bonus) và [quy cách nộp](SUBMISSION.md).
-LMS hoặc Key Coach công bố Level/lớp, hình thức cá nhân hay nhóm, tên repo, quyền truy cập và hạn nộp theo giờ Việt Nam (GMT+7).
+Mẫu tên repo dùng mã `L3`. Xem thông báo LMS hoặc Key Coach về hình thức cá nhân hay nhóm, tên repo, quyền truy cập và hạn nộp theo giờ Việt Nam (GMT+7).
 
 Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm theo [các bước tải và kiểm tệp trước khi nộp](SUBMISSION.md#tải-và-kiểm-tệp-trước-khi-nộp).
 
@@ -135,14 +139,14 @@ Chạy lại notebook trên T4 và chờ ô cuối báo đã tạo ZIP. Làm the
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| `⚠️ Không thấy GPU` | `Runtime → Change runtime type → T4 GPU`, chạy lại từ đầu. |
+| `⚠️ Không thấy GPU` | Bật T4 trong runtime Colab hoặc trong cài đặt Kaggle, rồi chạy lại từ Phần 0. Xem [cách kiểm GPU và lỗi Windows](GUIDE_KAGGLE_WINDOWS.md). |
 | Ô 0.3 đứt mạng giữa chừng | Chạy lại ô đó; file đã tải xong không tải lại. |
 | `⛔ Phần 2 chưa xong: …` | Ô chốt, không phải lỗi hệ thống. Đọc dòng ❌ phía trên, mở 💡. Hết giờ thì dùng phao. |
 | `⛔ Vượt ngân sách` | Bạn đã tiêu suất ở Phần 3. Giảm danh sách gửi ở Phần 5 (chạy lại ô "Cùng ngân sách, hai hàng chờ" để xem `CON`). |
-| Muốn gửi lại danh sách khác ở Phần 5 | Không có lượt gửi lại trong cùng phiên chạy: `Restart session and run all` là làm lại từ đầu, kể cả ngân sách. |
+| Muốn gửi lại danh sách khác ở Phần 5 | Danh sách đã gửi là quyết định cuối của phiên. Muốn chọn lại, chạy từ đầu bằng **Restart session and run all** trên Colab hoặc **Save & Run All** trên Kaggle. |
 | `⛔ Test đã bị thay đổi` | Dùng runtime sạch, chạy lại từ Phần 0 để dựng và niêm phong test trước khi đo. |
 | `⛔ GIAO_THUC đã bị sửa sau khi khoá` | Đừng sửa `GIAO_THUC` sau ô 6A. Muốn đổi luật "đạt" thì phải làm lại từ ô 6A **và** train lại. |
-| Colab ngắt kết nối khi đang train | Kết nối lại và chạy lại notebook. Nếu runtime còn dữ liệu, notebook dùng lại checkpoint hoàn tất khi dữ liệu và cấu hình khớp. |
+| Phiên chạy bị ngắt lúc train | Kết nối lại và chạy lại notebook. Nếu phiên còn dữ liệu, notebook dùng lại checkpoint hoàn tất khi dữ liệu và cấu hình khớp. |
 
 ---
 

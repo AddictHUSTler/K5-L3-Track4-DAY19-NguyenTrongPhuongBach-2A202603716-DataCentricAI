@@ -19,7 +19,7 @@ Bám sát bài giảng *Data-Centric AI & Data Pipelines*. Mỗi tiêu chí đư
 | 12 | 6 | A và B train xong trên GPU (15 epoch, imgsz 640). Bảng trên cùng test niêm phong có recall người lát tối, số người và số phiên có người. | 6 |
 | 13 | 7 | `bam_noi_dung` qua bộ kiểm tra và dòng `✅ Dựng lại từ đĩa` khớp băm của manifest | 6 |
 | 14 | Q1–Q10 | 10 câu × 2 điểm: đúng trọng tâm, **dẫn số liệu từ lần chạy của chính bạn** khi câu hỏi yêu cầu | 20 |
-| 15 | Toàn bài | Tái lập được: `Restart session and run all` không ô nào lỗi, notebook nộp còn nguyên output | 6 |
+| 15 | Toàn bài | Tái lập được: chạy lại từ đầu trên Colab hoặc Kaggle, không ô nào lỗi, notebook nộp còn nguyên output | 6 |
 |   |   | **Tổng điểm lõi** | **100** |
 
 **Mượn phao.** Hàm nào đi tiếp bằng `gate(..., lifeline=True)` thì tiêu chí của riêng hàm đó được 0 điểm; các tiêu chí khác
