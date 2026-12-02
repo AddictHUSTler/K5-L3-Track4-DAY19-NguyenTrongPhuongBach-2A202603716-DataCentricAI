@@ -29,8 +29,7 @@ tải **VisDrone2019-DET** bản chính thức (train + val, khoảng 1,6 GB, t�
    Trong lúc chờ, đọc trước Phần 1.
 4. Làm từ Phần 1 đến Phần 7 theo thứ tự. Phần sau dùng kết quả của phần trước.
 
-Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). Không có GPU thì notebook vẫn chạy hết với 3 epoch,
-nhưng kết quả A/B khi đó không dùng được để nộp.
+Notebook cố định `ultralytics==8.4.171` và `yolo26n.pt` (giống Lab 18). Không có GPU thì notebook chạy thử với 3 epoch. Dùng T4 và 15 epoch cho bản nộp.
 
 ---
 
@@ -79,7 +78,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 |---|---|
 | Điền `do_sang` (2 chỗ) | `✅ do_sang đạt`, `✅ Phần 1 xong`. |
 | Đọc bảng khung/phiên theo ánh sáng | Train thô có rất ít khung tối và chỉ vài phiên tối; pool và test có nhiều phiên tối hơn hẳn. Đọc cả cột `so_phien`, không chỉ `so_khung`. |
-| Đo M0 bốn cách. Trả lời **Q1**. | Bảng 4 dòng: mAP50 val thô cao nhất, test sáng thấp hơn, test tối thấp nhất; dòng recall in số khung, số vật, số phiên của lát tối. |
+| Đo M0 bốn cách. Trả lời **Q1**. | Ghi bốn giá trị mAP50 từ lần chạy của bạn. Tách recall chung và recall người theo lát sáng/tối, kèm số khung, số người và số phiên có người. |
 
 ### Phần 2 — Rò rỉ (20')
 | Việc | Bạn đã làm đúng khi |
@@ -93,7 +92,7 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 |---|---|
 | Điền `kiem_hinh_hoc` (2 chỗ), `cat_vao_anh` (2 chỗ) | Hai dòng ✅ và `✅ Phần 3 xong`. |
 | Đọc ba bảng theo lô | Một lô có rất nhiều hộp `tran_bien`; một lô có 0 % `xe_2_banh`; một lô ca đêm có số "vật máy thấy mà nhãn không có" cao vượt trội. |
-| Điền `QUYET_DINH` + `LY_DO` cho mọi lô có lỗi. Trả lời **Q4**, **Q5**. | Biên bản có thêm một dòng cho mỗi lô; `lỗi hình học còn lại: 0`. Có nhiều đáp án chấp nhận được — xem `rubric.md`. |
+| Điền `QUYET_DINH` + `LY_DO` cho mọi lô có lỗi. Trả lời **Q4**, **Q5**. | Xem số khung sau khi bỏ trùng và số suất cần để gán lại cả lô. Ghi mỗi quyết định vào biên bản, sau đó kiểm số lỗi hình học còn lại. |
 
 ### Phần 4 — Tăng cường (10')
 | Việc | Bạn đã làm đúng khi |
@@ -105,33 +104,32 @@ Bạn đã sẵn sàng khi thấy `device = cuda`, bảng **D19-thô** (kho 827 
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `chon_ket_hop` (2 chỗ) | `✅ chon_ket_hop đạt`. |
-| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | Bảng so hai hàng chờ: chính sách K phủ nhiều phiên hơn, có khung "không đề xuất", không phiên nào quá 4 khung; dòng `📨 Đã gửi … còn …/60 suất`. |
+| So hai hàng chờ, gửi danh sách. Trả lời **Q7**. | So số phiên, số khung M0 không đề xuất và số khung tối đa mỗi phiên. Nếu còn 0 suất, ghi nhận pool rỗng và giải thích ảnh hưởng đến A/B. |
 
 ### Phần 6 — A/B (20')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
-| Điền `TIEU_CHI_DAT` **trước** khi train | Dòng `🔒 Giao thức đã khoá`. |
+| Điền `TIEU_CHI_DAT` **trước** khi train | Ghi ngưỡng số cho recall người trên lát tối và một chỉ số bảo vệ như mAP50 toàn tập. Kiểm dòng `🔒 Giao thức đã khóa`. |
 | Train A và B (mỗi lần khoảng 4 phút); điền `bootstrap_phien` (2 chỗ) trong lúc chờ | `✅ bootstrap_phien đạt`. |
-| Đánh giá. Trả lời **Q8**, **Q9**. | Bảng 3 dòng (M0, A, B) cùng test và bảng khoảng tin cậy 95 % theo phiên cho recall sáng/tối. |
+| Đánh giá. Trả lời **Q8**, **Q9**. | Bảng M0/A/B dùng cùng test. Đối chiếu recall người trên lát tối, số người, số phiên có người và khoảng tin cậy 95 % với ngưỡng đã khóa. |
 
 ### Phần 7 — Phiên bản (5')
 | Việc | Bạn đã làm đúng khi |
 |---|---|
 | Điền `bam_noi_dung` (1 chỗ), chạy ô manifest. Trả lời **Q10**. | `✅ Dựng lại từ đĩa: … | manifest: …` với hai dấu băm giống nhau. |
 
-Ô cuối `final_report()` in checklist; mọi dòng bắt buộc phải là ✅ trước khi nộp.
+Ô `final_report()` tự kiểm hiện vật trước khi đóng gói. Phao được ghi riêng trong JSON. Coach chấm nội dung bằng notebook, hai JSON và rubric.
 
 ---
 
 ## Chấm điểm và nộp bài
 
-Xem [`rubric.md`](rubric.md) (100 điểm lõi + 15 bonus).
+Xem [rubric](rubric.md) (100 điểm lõi + tối đa 10 điểm bonus) và [quy cách nộp](SUBMISSION.md).
+LMS hoặc Key Coach công bố Level/lớp, hình thức cá nhân hay nhóm, tên repo, quyền truy cập và hạn nộp theo giờ Việt Nam (GMT+7).
 
-1. `Runtime → Restart session and run all`, chờ chạy hết, không ô nào báo lỗi.
-2. Chạy ô cuối: tạo `submission/` gồm `ket_qua.json` và `manifest_D19-v2.json`, cùng `submission.zip`.
-3. Tải về **notebook đã chạy** và **`submission.zip`**, giải nén.
-4. Đẩy notebook và `submission/` lên repo GitHub **public**: `<username>/Track04-Day19-data-centric-ai`.
-5. Dán URL repo vào ô LMS Ngày 19. **Không mở PR.** Repo private = 0 điểm.
+1. Chạy `Runtime → Restart session and run all` trên GPU và xem thông báo cuối.
+2. Tải notebook đã chạy và `submission.zip`. Giải nén, kiểm hai JSON rồi đưa chúng lên repo cùng notebook.
+3. Mở URL repo để kiểm các tệp đã có trên GitHub. Nộp URL vào ô LMS Ngày 19.
 
 ---
 
@@ -144,15 +142,15 @@ Xem [`rubric.md`](rubric.md) (100 điểm lõi + 15 bonus).
 | `⛔ Phần 2 chưa xong: …` | Ô chốt, không phải lỗi hệ thống. Đọc dòng ❌ phía trên, mở 💡. Hết giờ thì dùng phao. |
 | `⛔ Vượt ngân sách` | Bạn đã tiêu suất ở Phần 3. Giảm danh sách gửi ở Phần 5 (chạy lại ô "Cùng ngân sách, hai hàng chờ" để xem `CON`). |
 | Muốn gửi lại danh sách khác ở Phần 5 | Không có lượt gửi lại trong cùng phiên chạy: `Restart session and run all` là làm lại từ đầu, kể cả ngân sách. |
-| `⛔ Test đã bị thay đổi` | Có ô đã ghi vào `d19/test/`. Chạy `dung_d19_tho(force=True)` rồi chạy lại từ Phần 0. |
+| `⛔ Test đã bị thay đổi` | Dùng runtime sạch, chạy lại từ Phần 0 để dựng và niêm phong test trước khi đo. |
 | `⛔ GIAO_THUC đã bị sửa sau khi khoá` | Đừng sửa `GIAO_THUC` sau ô 6A. Muốn đổi luật "đạt" thì phải làm lại từ ô 6A **và** train lại. |
-| Colab ngắt kết nối khi đang train | Kết nối lại, `Run all`. `huan_luyen` dùng lại trọng số đã train xong. |
+| Colab ngắt kết nối khi đang train | Kết nối lại và chạy lại notebook. Nếu runtime còn dữ liệu, notebook dùng lại checkpoint hoàn tất khi dữ liệu và cấu hình khớp. |
 
 ---
 
 ## Dữ liệu và giấy phép
 
-VisDrone2019-DET do nhóm AISKYEYE (Đại học Thiên Tân) công bố cho nghiên cứu học thuật; lab chỉ dùng cho mục đích học tập.
+VisDrone2019-DET do nhóm AISKYEYE (Đại học Thiên Tân) công bố cho nghiên cứu học thuật. Xem [nguồn bộ dữ liệu](https://github.com/VisDrone/VisDrone-Dataset) và [điều khoản sử dụng](https://aiskyeye.com/data-protection/).
 Lab gộp 10 lớp VisDrone thành 3 lớp (`nguoi` = pedestrian + people · `xe_2_banh` = bicycle + motor · `xe_khac` = car, van,
 truck, tricycle, awning-tricycle, bus), bỏ vùng "ignored" và lớp "others", thu nhỏ ảnh về cạnh dài 960 px.
 Các lỗi của D19-thô (chia theo khung, bản trùng, ba lô nhãn lỗi) là **kịch bản dựng có chủ đích** trên nền nhãn gốc của VisDrone.
@@ -166,3 +164,7 @@ Các lỗi của D19-thô (chia theo khung, bản trùng, ba lô nhãn lỗi) l�
 2. **Hàng chờ khác.** Thay `bat_dinh` bằng một tín hiệu không phụ thuộc vào hộp dự đoán (độ sáng, giờ, trigger sự kiện) và so độ phủ
    phiên tối với chính sách K ở cùng ngân sách.
 3. **Công cụ thật.** Chạy FiftyOne Brain *leaky splits* trên `d19/ban/tho` và so danh sách nó tìm được với kết quả Phần 2.
+
+## Góp ý bài lab (30 giây)
+
+Mở [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform), chọn **Track 4** và **L3 · Day19**.
